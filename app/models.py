@@ -150,6 +150,13 @@ class Order(models.Model):
         ('done', 'Выполнен'),
         ('cancelled', 'Отменён'),
     ]
+    
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='orders', verbose_name="Клиент")
+    created = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_NEW, verbose_name="Статус")
+    address = models.CharField(max_length=300, verbose_name="Адрес доставки")
+    phone = models.CharField(max_length=30, verbose_name="Телефон")
     DELIVERY_TIME_CHOICES = [
             ('08:00-11:00', '08:00–11:00'),
             ('13:00-16:00', '13:00–16:00'),
@@ -162,12 +169,6 @@ class Order(models.Model):
             default='08:00-11:00',
             verbose_name='Время доставки'
     )
-
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='orders', verbose_name="Клиент")
-    created = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_NEW, verbose_name="Статус")
-    address = models.CharField(max_length=300, verbose_name="Адрес доставки")
-    phone = models.CharField(max_length=30, verbose_name="Телефон")
     comment = models.TextField(blank=True, verbose_name="Комментарий")
 
     def __str__(self):
