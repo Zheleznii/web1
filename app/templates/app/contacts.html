@@ -1,0 +1,42 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<h1>Контакты</h1>
+<p>Мы работаем без выходных. Заказы через сайт принимаются круглосуточно, менеджеры обрабатывают их с 8:00 до 22:00.</p>
+
+<div class="contacts-grid">
+    <div class="contact-card">
+        <h3>Адрес магазина и склада</h3>
+        <p>г. Москва, Варшавское шоссе, д. 125, стр. 1</p>
+        <p class="muted">5 минут пешком от станции метро «Южная»</p>
+        <p><strong>Режим работы:</strong><br>пн–пт 8:00–22:00, сб–вс 9:00–20:00</p>
+    </div>
+    <div class="contact-card">
+        <h3>Телефоны</h3>
+        <p><strong>+7 (495) 247-24-07</strong> — отдел продаж</p>
+        <p><strong>+7 (495) 247-24-08</strong> — подбор по VIN</p>
+        <p><strong>8 (800) 555-24-07</strong> — бесплатно по России</p>
+        <p>E-mail: <a href="mailto:info@autoparts247.ru">info@autoparts247.ru</a></p>
+    </div>
+    <div class="contact-card">
+        <h3>Реквизиты</h3>
+        <p>ООО «Автозапчасти 24/7»</p>
+        <p>ИНН 7700000000, ОГРН 1027700000000</p>
+        <p class="muted">Реквизиты приведены в учебных целях</p>
+    </div>
+</div>
+
+<h2 style="margin-top: 35px;">Разработчик сайта</h2>
+<div class="content-block" style="margin-top: 10px;">
+    <div class="text-section">
+        <p>Сайт разработан в рамках курсового проекта по дисциплине «Веб-программирование».</p>
+        <p><strong>Разработчик:</strong> студент группы [номер группы] [Фамилия Имя Отчество]<br>
+            <strong>E-mail:</strong> [e-mail разработчика]<br>
+            <strong>Технологии:</strong> Python 3, Django 5, SQLite, HTML5, CSS3.</p>
+    </div>
+    <div class="image-section">
+        <img src="{% static 'app/content/logo.png' %}" alt="Логотип" style="max-width: 220px; box-shadow: none; border: none;">
+    </div>
+</div>
+{% endblock %}

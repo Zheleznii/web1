@@ -1,21 +1,42 @@
 ﻿{% extends "app/layout.html" %}
 {% load static %}
 
-{% block title %}Каталог запчастей{% endblock %}
-
 {% block content %}
-<h1>Каталог автозапчастей</h1>
-<p>Выберите категорию:</p>
+<div class="page-head">
+    <div>
+        <h1>Каталог автозапчастей</h1>
+        <p>Выберите раздел каталога. Все товары сертифицированы и имеют гарантию производителя.</p>
+    </div>
+    {% if is_admin %}
+    <div class="toolbar">
+        <a href="{% url 'add_category' %}" class="btn">+ Категория</a>
+        <a href="{% url 'add_product' %}" class="btn btn-blue">+ Товар</a>
+    </div>
+    {% endif %}
+</div>
 
 <div class="categories-grid">
     {% for category in categories %}
     <div class="category-card">
-        {% if category.image %}
-        <img src="{{ category.image.url }}" alt="{{ category.name }}" style="width: 200px !important; height: 150px !important; object-fit: cover !important; border-radius: 8px; margin-bottom: 15px;">
+        <a href="{{ category.get_absolute_url }}">
+            {% if category.image %}
+            <img class="card-img" src="{{ category.image.url }}" alt="{{ category.name }}">
+            {% else %}
+            <img class="card-img" src="{% static 'app/content/logo.png' %}" alt="{{ category.name }}">
+            {% endif %}
+        </a>
+        <h3><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></h3>
+        <p class="muted">Товаров: {{ category.num_products }}</p>
+        <p>{{ category.description|truncatewords:20 }}</p>
+        <div class="card-actions">
+            <a href="{{ category.get_absolute_url }}" class="btn btn-sm">Смотреть товары →</a>
+        </div>
+        {% if is_admin %}
+        <div class="admin-actions">
+            <a href="{% url 'edit_category' category.id %}" class="btn btn-sm btn-blue">Изменить</a>
+            <a href="{% url 'delete_category' category.id %}" class="btn btn-sm btn-danger">Удалить</a>
+        </div>
         {% endif %}
-        <h3>{{ category.name }}</h3>
-        <p>{{ category.description|truncatewords:15 }}</p>
-        <a href="{{ category.get_absolute_url }}" class="btn-submit" style="margin-top: 5px;">Смотреть товары →</a>
     </div>
     {% empty %}
     <p>Категории пока не добавлены.</p>

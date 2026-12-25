@@ -1,0 +1,52 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h1>Панель администратора</h1>
+<p class="muted">Управление информационным наполнением сайта: каталог, новости, пользователи.</p>
+
+<div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">{{ stats.categories }}</div><div class="stat-label">категорий</div></div>
+    <div class="stat-card"><div class="stat-num">{{ stats.products }}</div><div class="stat-label">товаров</div></div>
+    <div class="stat-card"><div class="stat-num">{{ stats.posts }}</div><div class="stat-label">новостей</div></div>
+    <div class="stat-card"><div class="stat-num">{{ stats.clients }}</div><div class="stat-label">клиентов</div></div>
+    <div class="stat-card"><div class="stat-num">{{ stats.managers }}</div><div class="stat-label">менеджеров</div></div>
+    <div class="stat-card"><div class="stat-num">{{ stats.orders }}</div><div class="stat-label">заказов</div></div>
+</div>
+
+<div class="panel-grid">
+    <div class="panel-box">
+        <h3>Каталог</h3>
+        <ul>
+            {% for c in categories %}
+            <li><a href="{{ c.get_absolute_url }}">{{ c.name }}</a> — {{ c.num_products }} шт.</li>
+            {% endfor %}
+        </ul>
+        <div class="toolbar">
+            <a href="{% url 'add_category' %}" class="btn btn-sm">+ Категория</a>
+            <a href="{% url 'add_product' %}" class="btn btn-sm">+ Товар</a>
+            <a href="{% url 'catalog' %}" class="btn btn-sm btn-secondary">Открыть каталог</a>
+        </div>
+    </div>
+    <div class="panel-box">
+        <h3>Новости</h3>
+        <ul>
+            {% for p in latest_posts %}
+            <li><a href="{% url 'blogpost' parameter=p.id %}">{{ p.title }}</a> <span class="muted">{{ p.posted|date:"d.m.Y" }}</span></li>
+            {% endfor %}
+        </ul>
+        <div class="toolbar">
+            <a href="{% url 'newpost' %}" class="btn btn-sm">+ Новость</a>
+            <a href="{% url 'blog' %}" class="btn btn-sm btn-secondary">Все новости</a>
+        </div>
+    </div>
+    <div class="panel-box">
+        <h3>Пользователи</h3>
+        <p>Клиентов: {{ stats.clients }}, менеджеров: {{ stats.managers }}.</p>
+        <p class="muted">Администратор регистрирует менеджеров и удаляет учётные записи клиентов и менеджеров.</p>
+        <div class="toolbar">
+            <a href="{% url 'add_manager' %}" class="btn btn-sm">+ Менеджер</a>
+            <a href="{% url 'manage_users' %}" class="btn btn-sm btn-secondary">Список пользователей</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

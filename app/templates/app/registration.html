@@ -1,41 +1,23 @@
 {% extends "app/layout.html" %}
 
-{% block title %}Регистрация{% endblock %}
-
 {% block content %}
-<div class="feedback-container">
-    <h2>Регистрация пользователя</h2>
-    
+<div class="feedback-container" style="max-width: 560px;">
+    <h2>Регистрация</h2>
+    <p class="muted">После регистрации вы получите статус клиента и сможете оформлять заказы.</p>
+
     <form method="POST">
         {% csrf_token %}
-        
+        {% for field in regform %}
         <div class="form-group">
-            <label for="id_username">Имя пользователя</label>
-            {{ regform.username }}
-            {% if regform.username.errors %}
-                <div class="errorlist">{{ regform.username.errors }}</div>
-            {% endif %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}
+            {% if field.errors %}<div class="errorlist">{{ field.errors }}</div>{% endif %}
         </div>
-        
-        <div class="form-group">
-            <label for="id_password1">Пароль</label>
-            {{ regform.password1 }}
-            {% if regform.password1.errors %}
-                <div class="errorlist">{{ regform.password1.errors }}</div>
-            {% endif %}
-        </div>
-        
-        <div class="form-group">
-            <label for="id_password2">Подтверждение пароля</label>
-            {{ regform.password2 }}
-            {% if regform.password2.errors %}
-                <div class="errorlist">{{ regform.password2.errors }}</div>
-            {% endif %}
-        </div>
-        
+        {% endfor %}
+
         <button type="submit" class="btn-submit">Зарегистрироваться</button>
     </form>
-    
+
     <p style="margin-top: 20px;">
         Уже есть аккаунт? <a href="{% url 'login' %}">Войдите</a>
     </p>

@@ -1,0 +1,40 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h1>Оформление заказа</h1>
+
+<div class="content-block">
+    <div class="text-section">
+        <h3>Данные для доставки</h3>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                {{ field }}
+                {% if field.errors %}<div class="errorlist">{{ field.errors }}</div>{% endif %}
+            </div>
+            {% endfor %}
+            <div class="toolbar">
+                <button type="submit">Подтвердить заказ</button>
+                <a href="{% url 'cart' %}" class="btn btn-secondary">← Вернуться в корзину</a>
+            </div>
+        </form>
+    </div>
+    <div class="image-section" style="text-align: left;">
+        <h3>Состав заказа</h3>
+        <table class="table">
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }} × {{ item.quantity }}</td>
+                <td class="num">{{ item.total|floatformat:"0g" }} ₽</td>
+            </tr>
+            {% endfor %}
+            <tfoot>
+                <tr><td>Итого:</td><td class="num">{{ total|floatformat:"0g" }} ₽</td></tr>
+            </tfoot>
+        </table>
+        <p class="muted">Оплата при получении. После оформления заказ получает статус «Новый»; пока менеджер не взял его в работу, вы можете изменить или удалить заказ на странице «Мои заказы».</p>
+    </div>
+</div>
+{% endblock %}

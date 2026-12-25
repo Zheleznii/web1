@@ -1,0 +1,38 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h1>Редактирование заказа №{{ order.id }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <h3>Состав заказа</h3>
+    <table class="table">
+        <thead>
+            <tr><th>Товар</th><th class="num">Цена</th><th>Количество</th></tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td class="num">{{ item.price|floatformat:"0g" }} ₽</td>
+                <td><input class="qty" type="number" name="qty_{{ item.id }}" value="{{ item.quantity }}" min="0" max="99"></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="muted">Количество 0 удаляет позицию из заказа. Если позиций не останется, заказ будет удалён.</p>
+
+    <h3>Данные для доставки</h3>
+    {% for field in form %}
+    <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+        {{ field }}
+        {% if field.errors %}<div class="errorlist">{{ field.errors }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="toolbar">
+        <button type="submit">Сохранить изменения</button>
+        <a href="{% url 'my_orders' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

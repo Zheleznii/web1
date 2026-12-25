@@ -1,146 +1,115 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Автозапчасти 24/7 - {% block title %}{% endblock %}</title>
+    <title>{% block title %}{{ title }}{% endblock %} — Автозапчасти 24/7</title>
     {% load static %}
+    <link rel="icon" href="{% static 'app/content/logo.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'app/content/site.css' %}">
-    <style>
-        /* Дополнительные стили */
-        .feedback-container {
-            max-width: 800px;
-            margin: 2rem auto;
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-            .form-group label {
-                display: block;
-                font-weight: 600;
-                margin-bottom: 0.5rem;
-                color: #1a2a3a;
-            }
-
-        input[type="text"], input[type="email"], select, textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 1rem;
-        }
-
-        .radio-group, .checkbox-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 0.5rem;
-        }
-
-        .btn-submit, button[type="submit"] {
-            background: #e67e22;
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            font-size: 1rem;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-            .btn-submit:hover, button[type="submit"]:hover {
-                background: #d35400;
-            }
-
-        .errorlist {
-            color: #e74c3c;
-            font-size: 0.875rem;
-            list-style: none;
-            padding-left: 0;
-            margin-top: 0.25rem;
-        }
-
-        .success-message {
-            background: #d4edda;
-            color: #155724;
-            padding: 1rem;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            border-left: 4px solid #28a745;
-        }
-
-        .comment-card {
-            background: #f8f9fa;
-            border-left: 3px solid #e67e22;
-            padding: 12px 15px;
-            margin: 15px 0;
-            border-radius: 6px;
-        }
-
-        .comment-meta {
-            color: #666;
-            font-size: 0.85rem;
-            margin-bottom: 8px;
-        }
-
-        .links-list {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            margin: 30px 0;
-        }
-
-        .link-card {
-            background-color: #f8f9fa;
-            border-left: 5px solid #e67e22;
-            padding: 20px;
-            border-radius: 10px;
-        }
-
-            .link-card:hover {
-                transform: translateX(10px);
-                background-color: #fff;
-                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            }
-    </style>
 </head>
 <body>
 
     <header>
-        <h1>Автозапчасти 24/7</h1>
-        <p>Ваш надежный партнер в мире автомобильных запчастей</p>
+        <div class="header-inner">
+            <a href="{% url 'home' %}">
+                <img class="logo" src="{% static 'app/content/logo.png' %}" alt="Логотип Автозапчасти 24/7">
+                <div>
+                    <div class="brand-name">Автозапчасти <span>24/7</span></div>
+                    <div class="brand-tagline">Ваш надежный партнер в мире автомобильных запчастей</div>
+                </div>
+            </a>
+            <div class="header-contacts">
+                <strong>+7 (495) 247-24-07</strong><br>
+                ежедневно, круглосуточно
+            </div>
+        </div>
     </header>
 
+    {% with url_name=request.resolver_match.url_name %}
     <nav>
-        <a href="{% url 'home' %}">Главная</a>
-        <a href="{% url 'links' %}">Полезные ссылки</a>
-        <a href="{% url 'pool' %}">Обратная связь</a>
-        <a href="{% url 'blog' %}">Блог</a>
-        <a href="{% url 'video' %}">Видео</a>
-        {% if user.is_authenticated %}
-        {% if user.is_superuser %}
-        <a href="{% url 'newpost' %}">+ Добавить статью</a>
-        {% endif %}
-        <span style="color: #e67e22; margin-left: 15px;">Привет, {{ user.username }}</span>
-        <a href="{% url 'logout' %}">Выйти</a>
-        {% else %}
-        <a href="{% url 'login' %}">Войти</a>
-        <a href="{% url 'registration' %}">Регистрация</a>
-        {% endif %}
+        <div class="nav-inner">
+            <a href="{% url 'home' %}" {% if url_name == 'home' %}class="active"{% endif %}>Главная</a>
+            <a href="{% url 'catalog' %}" {% if url_name == 'catalog' or url_name == 'category' or url_name == 'product' %}class="active"{% endif %}>Каталог</a>
+            <a href="{% url 'blog' %}" {% if url_name == 'blog' or url_name == 'blogpost' %}class="active"{% endif %}>Новости</a>
+            <a href="{% url 'contacts' %}" {% if url_name == 'contacts' %}class="active"{% endif %}>Контакты</a>
+            <div class="nav-dropdown">
+                <a href="{% url 'about' %}" {% if url_name == 'about' or url_name == 'links' or url_name == 'video' or url_name == 'pool' %}class="active"{% endif %}>Ещё ▾</a>
+                <div class="nav-dropdown-menu">
+                    <a href="{% url 'about' %}">О магазине</a>
+                    <a href="{% url 'links' %}">Полезные ссылки</a>
+                    <a href="{% url 'video' %}">Видео</a>
+                    <a href="{% url 'pool' %}">Обратная связь</a>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                {% if is_client %}
+                <a href="{% url 'cart' %}" {% if url_name == 'cart' or url_name == 'checkout' %}class="active"{% endif %}>Корзина {% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}</a>
+                <a href="{% url 'my_orders' %}" {% if url_name == 'my_orders' %}class="active"{% endif %}>Мои заказы</a>
+                {% endif %}
+
+                {% if is_manager %}
+                <a href="{% url 'manage_orders' %}" class="nav-manager{% if url_name == 'manage_orders' %} active{% endif %}">Заказы</a>
+                {% endif %}
+
+                {% if is_admin %}
+                <div class="nav-dropdown">
+                    <a href="{% url 'panel' %}" class="nav-admin{% if url_name == 'panel' or url_name == 'manage_users' %} active{% endif %}">Администрирование ▾</a>
+                    <div class="nav-dropdown-menu">
+                        <a href="{% url 'panel' %}">Панель управления</a>
+                        <a href="{% url 'manage_users' %}">Пользователи</a>
+                        <a href="{% url 'add_manager' %}">+ Менеджер</a>
+                        <a href="{% url 'add_category' %}">+ Категория</a>
+                        <a href="{% url 'add_product' %}">+ Товар</a>
+                        <a href="{% url 'newpost' %}">+ Новость</a>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                <span class="role-badge {% if is_admin %}role-admin{% elif is_manager %}role-manager{% else %}role-client{% endif %}" title="{{ role_name }}">{{ user.username }} · {{ role_name }}</span>
+                <form method="post" action="{% url 'logout' %}" class="inline-form">
+                    {% csrf_token %}
+                    <button type="submit" class="link-button">Выйти</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" {% if url_name == 'login' %}class="active"{% endif %}>Войти</a>
+                <a href="{% url 'registration' %}" {% if url_name == 'registration' %}class="active"{% endif %}>Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
     </nav>
+    {% endwith %}
 
     <main class="container">
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
         {% block content %}
         {% endblock %}
     </main>
 
     <footer>
-        <p>© 2025 Автозапчасти 24/7. Все права защищены.</p>
+        <div class="footer-inner">
+            <div>
+                © {{ year }} Автозапчасти 24/7. Все права защищены.<br>
+                г. Москва, Варшавское шоссе, д. 125, стр. 1
+            </div>
+            <div>
+                <a href="{% url 'catalog' %}">Каталог</a>
+                <a href="{% url 'blog' %}">Новости</a>
+                <a href="{% url 'about' %}">О магазине</a>
+                <a href="{% url 'contacts' %}">Контакты</a>
+            </div>
+        </div>
     </footer>
 
 </body>

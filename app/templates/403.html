@@ -1,0 +1,12 @@
+{% extends "app/layout.html" %}
+
+{% block title %}Доступ запрещён{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <div class="error-code">403</div>
+    <h2>Доступ запрещён</h2>
+    <p>Эта страница недоступна для вашей роли{% if user.is_authenticated %} ({{ role_name }}){% endif %}.</p>
+    <p><a href="{% url 'home' %}" class="btn">На главную</a></p>
+</div>
+{% endblock %}

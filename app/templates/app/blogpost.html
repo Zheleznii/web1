@@ -1,24 +1,32 @@
 {% extends "app/layout.html" %}
 
 {% block title %}{{ post_1.title }}{% endblock %}
- 
-{% block content %}
-<h2>{{ post_1.title }}</h2>
-<p style="color: #666; font-size: 14px;">Дата публикации: {{ post_1.posted|date:"d.m.Y H:i" }}</p>
 
-{% if post_1.image and post_1.image.url %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'home' %}">Главная</a> / <a href="{% url 'blog' %}">Новости</a> / {{ post_1.title }}</div>
+<h1>{{ post_1.title }}</h1>
+<p class="news-date">Опубликовано: {{ post_1.posted|date:"d.m.Y H:i" }}{% if post_1.author %} · {{ post_1.author.username }}{% endif %}</p>
+
+{% if is_admin %}
+<div class="toolbar">
+    <a href="{% url 'edit_post' post_1.id %}" class="btn btn-sm btn-blue">Изменить</a>
+    <a href="{% url 'delete_post' post_1.id %}" class="btn btn-sm btn-danger">Удалить</a>
+</div>
+{% endif %}
+
+{% if post_1.image %}
 <div style="text-align: center; margin: 20px 0;">
-    <img src="{{ post_1.image.url }}" alt="{{ post_1.title }}" style="max-width: 100%; max-height: 400px; border-radius: 10px;">
+    <img src="{{ post_1.image.url }}" alt="{{ post_1.title }}" style="max-width: 100%; max-height: 400px;">
 </div>
 {% endif %}
 
 <div style="line-height: 1.8;">
-    {{ post_1.content|linebreaksbr }}
+    {{ post_1.content|linebreaks }}
 </div>
 
 <hr />
 
-<h3>Комментарии ({{ comments.count }})</h3>
+<h3>Комментарии ({{ comments|length }})</h3>
 
 {% for comment in comments %}
 <div class="comment-card">
@@ -39,12 +47,12 @@
     <button type="submit" class="btn-submit">Отправить комментарий</button>
 </form>
 {% else %}
-<p style="background: #f0f4f8; padding: 15px; border-radius: 8px;">
-    Для добавления комментария, пожалуйста, <a href="{% url 'login' %}">авторизуйтесь</a>.
+<p class="note-box">
+    Для добавления комментария, пожалуйста, <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">авторизуйтесь</a>.
 </p>
 {% endif %}
 
 <p style="margin-top: 30px;">
-    <a href="{% url 'blog' %}" style="color: #e67e22;"> Назад ко всем статьям</a>
+    <a href="{% url 'blog' %}">← Назад ко всем новостям</a>
 </p>
 {% endblock %}

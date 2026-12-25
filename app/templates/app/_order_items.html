@@ -1,0 +1,18 @@
+<table class="table">
+    <thead>
+        <tr><th>Товар</th><th class="num">Цена</th><th class="num">Кол-во</th><th class="num">Сумма</th></tr>
+    </thead>
+    <tbody>
+        {% for item in order.items.all %}
+        <tr>
+            <td>{% if item.product %}<a href="{{ item.product.get_absolute_url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</td>
+            <td class="num">{{ item.price|floatformat:"0g" }} ₽</td>
+            <td class="num">{{ item.quantity }}</td>
+            <td class="num">{{ item.total|floatformat:"0g" }} ₽</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr><td colspan="3">Итого:</td><td class="num">{{ order.total|floatformat:"0g" }} ₽</td></tr>
+    </tfoot>
+</table>

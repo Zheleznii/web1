@@ -1,31 +1,52 @@
 ﻿{% extends "app/layout.html" %}
 {% load static %}
 
-{% block title %}{{ product.name }}{% endblock %}
-
 {% block content %}
+<div class="breadcrumbs">
+    <a href="{% url 'home' %}">Главная</a> / <a href="{% url 'catalog' %}">Каталог</a> /
+    <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a> / {{ product.name }}
+</div>
+
 <div class="product-detail">
     <div class="product-detail-image">
         {% if product.image %}
         <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+        <img src="{% static 'app/content/logo.png' %}" alt="Нет фото">
         {% endif %}
     </div>
     <div class="product-detail-info">
         <h1>{{ product.name }}</h1>
-        <p class="category">Категория: <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></p>
-        <p class="article">Артикул: {{ product.article }}</p>
-        {% if product.vin_code %}
-        <p class="vin">VIN-номер: <strong>{{ product.vin_code }}</strong></p>
+        <table class="specs">
+            <tr><td>Категория</td><td><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></td></tr>
+            <tr><td>Производитель</td><td>{{ product.brand }}</td></tr>
+            <tr><td>Артикул</td><td>{{ product.article }}</td></tr>
+            <tr><td>Наличие</td><td>{% if product.in_stock %}<span class="in-stock">В наличии</span>{% else %}<span class="out-of-stock">Нет в наличии</span>{% endif %}</td></tr>
+        </table>
+        <p class="price">{{ product.price|floatformat:"0g" }} ₽</p>
+
+        <div class="toolbar">
+            {% if is_client and product.in_stock %}
+            <form method="post" action="{% url 'cart_add' product.id %}" class="inline-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="btn">Добавить в корзину</button>
+            </form>
+            {% elif not user.is_authenticated %}
+            <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="btn">Войдите, чтобы заказать</a>
+            {% endif %}
+            <a href="{{ product.category.get_absolute_url }}" class="btn btn-secondary">← К товарам категории</a>
+        </div>
+
+        {% if is_admin %}
+        <div class="toolbar">
+            <a href="{% url 'edit_product' product.id %}" class="btn btn-blue">Изменить товар</a>
+            <a href="{% url 'delete_product' product.id %}" class="btn btn-danger">Удалить товар</a>
+        </div>
         {% endif %}
-        <p class="price">{{ product.price }} ₽</p>
-        {% if product.in_stock %}
-        <p class="in-stock">✅ В наличии</p>
-        {% else %}
-        <p class="out-of-stock">❌ Нет в наличии</p>
-        {% endif %}
-        <h3>Описание:</h3>
+
+        <h3>Описание</h3>
         <p>{{ product.full_description|linebreaksbr }}</p>
-        <a href="{{ product.category.get_absolute_url }}" class="btn-submit">← Вернуться к товарам категории «{{ product.category.name }}»</a>
     </div>
 </div>
 {% endblock %}

@@ -1,14 +1,13 @@
-﻿"""
+"""
 Django settings for Autoparts project.
 
 Based on 'django-admin startproject' using Django 2.1.2.
 """
 
 import os
-from pathlib import Path
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'e9a55177-ef8c-4518-abb4-e7ecb0fabc0e'
@@ -16,7 +15,7 @@ SECRET_KEY = 'e9a55177-ef8c-4518-abb4-e7ecb0fabc0e'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 # Application definition
 INSTALLED_APPS = [
@@ -39,7 +38,6 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# ИСПРАВЛЕНО: убрал 'Autoparts.'
 ROOT_URLCONF = 'urls'
 
 TEMPLATES = [
@@ -53,12 +51,12 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'app.context_processors.site',
             ],
         },
     },
 ]
 
-# ИСПРАВЛЕНО: убрал 'Autoparts.'
 WSGI_APPLICATION = 'wsgi.application'
 
 # Database
@@ -89,14 +87,13 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'ru-ru'
 TIME_ZONE = 'Europe/Moscow'
 USE_I18N = True
-USE_L10N = True
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-# Media files (загружаемые картинки для блога)
+# Media files (загружаемые изображения товаров, категорий и новостей)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 

@@ -1,0 +1,18 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<div class="feedback-container">
+    <h2>{{ title }}</h2>
+    <p style="font-size: 18px;">{{ text }}</p>
+    {% if warning %}
+    <ul class="messages"><li class="error">{{ warning }}</li></ul>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="toolbar">
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{{ cancel_url }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

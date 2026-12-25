@@ -1,0 +1,28 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h1>Мои заказы</h1>
+<p class="muted">Заказ со статусом «Новый» можно изменить или удалить. После того как менеджер принял заказ в работу, изменения недоступны.</p>
+
+{% for order in orders %}
+<div class="order-card st-{{ order.status }}">
+    <div class="order-head">
+        <h3>Заказ №{{ order.id }}</h3>
+        <span class="order-meta">от {{ order.created|date:"d.m.Y H:i" }}</span>
+        <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span>
+    </div>
+    <p class="order-meta">Доставка: {{ order.address }} · тел. {{ order.phone }}{% if order.comment %}<br>Комментарий: {{ order.comment }}{% endif %}</p>
+    {% include "app/_order_items.html" %}
+    {% if order.is_editable %}
+    <div class="toolbar">
+        <a href="{% url 'order_edit' order.id %}" class="btn btn-sm btn-blue">Изменить</a>
+        <a href="{% url 'order_delete' order.id %}" class="btn btn-sm btn-danger">Удалить</a>
+    </div>
+    {% endif %}
+</div>
+{% empty %}
+<div class="note-box">
+    <p>У вас пока нет заказов. Добавьте товары в <a href="{% url 'cart' %}">корзину</a> и оформите заказ.</p>
+</div>
+{% endfor %}
+{% endblock %}

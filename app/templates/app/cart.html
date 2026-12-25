@@ -1,0 +1,63 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h1>Корзина</h1>
+
+{% if items %}
+<form method="post" id="cart-form">
+    {% csrf_token %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th class="hide-sm"></th>
+                <th>Товар</th>
+                <th class="num">Цена</th>
+                <th>Количество</th>
+                <th class="num">Сумма</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td class="hide-sm">{% if item.product.image %}<img class="thumb" src="{{ item.product.image.url }}" alt="">{% endif %}</td>
+                <td>
+                    <a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a><br>
+                    <span class="muted">{{ item.product.category.name }} · арт. {{ item.product.article }}</span>
+                </td>
+                <td class="num">{{ item.product.price|floatformat:"0g" }} ₽</td>
+                <td><input class="qty" type="number" name="qty_{{ item.id }}" value="{{ item.quantity }}" min="0" max="99"></td>
+                <td class="num">{{ item.total|floatformat:"0g" }} ₽</td>
+                <td>
+                    <button type="submit" form="remove-{{ item.id }}" class="btn btn-sm btn-danger" title="Удалить из корзины">✕</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td class="hide-sm"></td>
+                <td colspan="3">Итого:</td>
+                <td class="num">{{ total|floatformat:"0g" }} ₽</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+    <p class="muted">Чтобы удалить позицию, укажите количество 0 и нажмите «Пересчитать» или нажмите ✕.</p>
+    <div class="toolbar">
+        <button type="submit" class="btn btn-secondary">Пересчитать</button>
+        <a href="{% url 'checkout' %}" class="btn">Оформить заказ →</a>
+        <a href="{% url 'catalog' %}" style="margin-left: auto;">← Продолжить покупки</a>
+    </div>
+</form>
+
+{% for item in items %}
+<form method="post" action="{% url 'cart_remove' item.id %}" id="remove-{{ item.id }}" class="inline-form">{% csrf_token %}</form>
+{% endfor %}
+
+{% else %}
+<div class="note-box">
+    <p>Ваша корзина пуста. Перейдите в <a href="{% url 'catalog' %}">каталог</a>, чтобы выбрать запчасти.</p>
+</div>
+{% endif %}
+{% endblock %}

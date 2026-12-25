@@ -1,22 +1,30 @@
 {% extends "app/layout.html" %}
 
-{% block title %}Блог{% endblock %} 
-
 {% block content %}
-<h2>{{ title }}</h2>
-<br />
-
-{% if posts %}
-    {% for post in posts %}
-<hr />
-<div>
-    <h3>{{ post.title }}</h3>
-    <p style="color: #666; font-size: 14px;">Дата публикации: {{ post.posted|date:"d.m.Y H:i" }}</p>
-    <p>{{ post.description }}</p>
-    <p><a href="{% url 'blogpost' parameter=post.id %}" style="color: #e67e22;">Читать далее →</a></p>
+<div class="page-head">
+    <h1>Новости</h1>
+    {% if is_admin %}<a href="{% url 'newpost' %}" class="btn">+ Добавить новость</a>{% endif %}
 </div>
-    {% endfor %}
-{% else %}
-<p>Пока нет статей в блоге.</p>
-{% endif %}
+
+{% for post in posts %}
+<div class="news-item">
+    {% if post.image %}
+    <a href="{% url 'blogpost' parameter=post.id %}"><img src="{{ post.image.url }}" alt="{{ post.title }}"></a>
+    {% endif %}
+    <div class="news-item-body">
+        <span class="news-date">{{ post.posted|date:"d.m.Y H:i" }}</span>
+        <h3><a href="{% url 'blogpost' parameter=post.id %}">{{ post.title }}</a></h3>
+        <p>{{ post.description }}</p>
+        <a href="{% url 'blogpost' parameter=post.id %}">Читать далее →</a>
+        {% if is_admin %}
+        <div class="admin-actions">
+            <a href="{% url 'edit_post' post.id %}" class="btn btn-sm btn-blue">Изменить</a>
+            <a href="{% url 'delete_post' post.id %}" class="btn btn-sm btn-danger">Удалить</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<p>Новостей пока нет.</p>
+{% endfor %}
 {% endblock %}

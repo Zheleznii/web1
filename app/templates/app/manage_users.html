@@ -1,0 +1,40 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<div class="page-head">
+    <h1>Пользователи</h1>
+    <div class="toolbar">
+        <a href="{% url 'add_manager' %}" class="btn">+ Зарегистрировать менеджера</a>
+        <a href="{% url 'panel' %}" class="btn btn-secondary">← Панель</a>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Логин</th>
+            <th class="hide-sm">Имя</th>
+            <th class="hide-sm">Email</th>
+            <th>Роль</th>
+            <th class="hide-sm">Дата регистрации</th>
+            <th class="num">Заказов</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td><strong>{{ u.username }}</strong></td>
+            <td class="hide-sm">{{ u.first_name }} {{ u.last_name }}</td>
+            <td class="hide-sm">{{ u.email }}</td>
+            <td>{% if u.is_manager %}<span class="role-badge role-manager">Менеджер</span>{% else %}<span class="role-badge role-client">Клиент</span>{% endif %}</td>
+            <td class="hide-sm">{{ u.date_joined|date:"d.m.Y" }}</td>
+            <td class="num">{{ u.num_orders }}</td>
+            <td><a href="{% url 'delete_user' u.id %}" class="btn btn-sm btn-danger">Удалить</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">Пользователей нет.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

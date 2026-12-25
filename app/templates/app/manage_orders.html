@@ -1,0 +1,40 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h1>Заказы клиентов</h1>
+
+<div class="filters">
+    <a href="{% url 'manage_orders' %}" {% if not status %}class="active"{% endif %}>Все ({{ total_count }})</a>
+    {% for code, name, count in statuses %}
+    <a href="?status={{ code }}" {% if status == code %}class="active"{% endif %}>{{ name }} ({{ count }})</a>
+    {% endfor %}
+</div>
+
+{% for order in orders %}
+<div class="order-card st-{{ order.status }}">
+    <div class="order-head">
+        <h3>Заказ №{{ order.id }}</h3>
+        <span class="order-meta">от {{ order.created|date:"d.m.Y H:i" }} · клиент <strong>{{ order.user.username }}</strong>{% if order.user.first_name %} ({{ order.user.first_name }}){% endif %}</span>
+        <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span>
+    </div>
+    <p class="order-meta">Доставка: {{ order.address }} · тел. {{ order.phone }}{% if order.comment %}<br>Комментарий: {{ order.comment }}{% endif %}</p>
+    {% include "app/_order_items.html" %}
+    <div class="toolbar">
+        <form method="post" action="{% url 'manage_order_status' order.id %}" class="status-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <label for="status-{{ order.id }}">Статус:</label>
+            <select name="status" id="status-{{ order.id }}">
+                {% for code, name, count in statuses %}
+                <option value="{{ code }}" {% if order.status == code %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-blue">Сохранить</button>
+        </form>
+        <a href="{% url 'manage_order_delete' order.id %}" class="btn btn-sm btn-danger" style="margin-left: auto;">Удалить заказ</a>
+    </div>
+</div>
+{% empty %}
+<div class="note-box"><p>Заказов{% if status %} с выбранным статусом{% endif %} нет.</p></div>
+{% endfor %}
+{% endblock %}

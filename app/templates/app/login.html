@@ -1,22 +1,24 @@
 {% extends "app/layout.html" %}
 
-{% block title %}Вход{% endblock %}
- 
 {% block content %}
-<div class="feedback-container">
-    <h2>Авторизация</h2>
+<div class="feedback-container" style="max-width: 480px;">
+    <h2>Вход</h2>
 
     <form method="POST">
         {% csrf_token %}
+        {% if form.non_field_errors %}
+        <ul class="messages"><li class="error">Неверное имя пользователя или пароль.</li></ul>
+        {% endif %}
+        <input type="hidden" name="next" value="{{ next }}">
 
         <div class="form-group">
             <label for="id_username">Имя пользователя</label>
-            <input type="text" name="username" id="id_username" class="form-control" required>
+            {{ form.username }}
         </div>
 
         <div class="form-group">
             <label for="id_password">Пароль</label>
-            <input type="password" name="password" id="id_password" class="form-control" required>
+            {{ form.password }}
         </div>
 
         <button type="submit" class="btn-submit">Войти</button>
