@@ -11,7 +11,7 @@
         <span class="order-meta">от {{ order.created|date:"d.m.Y H:i" }}</span>
         <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span>
     </div>
-    <p class="order-meta">Доставка: {{ order.address }} · тел. {{ order.phone }}{% if order.comment %}<br>Комментарий: {{ order.comment }}{% endif %}</p>
+    <p class="order-meta">Доставка: {{ order.address }} · тел. {{ order.phone }}<br>Время доставки: {{ order.get_delivery_time_display }}{% if order.comment %}<br>Комментарий: {{ order.comment }}{% endif %}</p>
     {% include "app/_order_items.html" %}
     {% if order.is_editable %}
     <div class="toolbar">

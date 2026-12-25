@@ -150,6 +150,18 @@ class Order(models.Model):
         ('done', 'Выполнен'),
         ('cancelled', 'Отменён'),
     ]
+    DELIVERY_TIME_CHOICES = [
+            ('08:00-11:00', '08:00–11:00'),
+            ('13:00-16:00', '13:00–16:00'),
+            ('18:00-21:00', '18:00–21:00'),
+        ]
+
+    delivery_time = models.CharField(
+            max_length=20,
+            choices=DELIVERY_TIME_CHOICES,
+            default='08:00-11:00',
+            verbose_name='Время доставки'
+    )
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='orders', verbose_name="Клиент")
     created = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
